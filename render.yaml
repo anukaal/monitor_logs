@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: openai-status-monitor
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python monitor.py
+    envVars:
+      - key: CHECK_INTERVAL
+        value: "60"          # how often to poll the feed (seconds)
+    plan: free
